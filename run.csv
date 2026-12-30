@@ -1,0 +1,2 @@
+train_n,cal_n,test_n,train_end,cal_end,test_start,test_end,calendar_days,complete_days,shock_cutoff,nominal_coverage
+727,240,238,2009-04-28,2010-02-10,2010-02-12,2010-11-25,1442,1358,14.7485398,0.9

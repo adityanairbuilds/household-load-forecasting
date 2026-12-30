@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Household load forecasting</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Household load forecasting</h1>
+        <p>Next-day electricity use (historical data)</p>
+      </div>
+      <a href="https://archive.ics.uci.edu/dataset/235/individualhouseholdelectricpowerconsumption" target="_blank" rel="noopener">UCI dataset</a>
+    </header>
+    <div class="intro">
+      <p>Comparing three forecasting methods</p>
+      <span id="dates"></span>
+    </div>
+    <section class="panel" aria-labelledby="forecast-heading">
+      <div class="section-head">
+        <h2 id="forecast-heading">Forecasts vs. actual consumption</h2>
+        <div class="controls">
+          <label>Model <select id="model"><option value="baseline">Previous day</option><option value="regression">Linear regression</option><option value="forest">Random forest</option></select></label>
+          <label>Period <select id="period"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="all">Full test set</option></select></label>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="legend"><span><i class="actual"></i> Actual</span><span><i class="predicted"></i> Forecast</span><span><i class="interval"></i> 90% interval (target)</span></div>
+      <svg id="chart" viewBox="0 0 900 320" role="img" aria-label="Daily electricity demand and model predictions in kilowatt-hours"></svg>
+      <p class="note">Gaps are missing or unusable dates.</p>
+    </section>
+    <section class="panel" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Model comparison</h2>
+      <p class="note">All test days. Coverage is how often the actual value falls inside the interval.</p>
+      <p class="scroll-hint">Scroll the table to see all metrics.</p>
+      <div class="overflow"><table><thead><tr><th>Model</th><th>MAE (kWh)</th><th>RMSE (kWh)</th><th>Coverage</th><th>Mean interval width (kWh)</th></tr></thead><tbody id="comparison"></tbody></table></div>
+    </section>
+    <section class="panel" aria-labelledby="failure-heading">
+      <h2 id="failure-heading">Performance on unusual days</h2>
+      <p id="shock-note" class="note"></p>
+      <div class="failure" id="failure"></div>
+      <p class="note">Unusual days are identified after the day ends, not before the forecast.</p>
+    </section>
+    <section class="panel" aria-labelledby="day-heading">
+      <h2 id="day-heading">Weekday vs. weekend forecasting</h2>
+      <p class="note">Average error and interval coverage by day of week.</p>
+      <div class="failure" id="day-type"></div>
+      <p class="note">Same test dates for each model. This comparison does not tell us why weekend errors are higher.</p>
+    </section>
+    <footer><p id="method"></p><p>One household in France, 2006–2010. No live forecasts.</p></footer>
+  </main>
+</body>
+</html>

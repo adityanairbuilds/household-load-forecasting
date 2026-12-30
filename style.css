@@ -1,0 +1,43 @@
+:root { color-scheme: light; --ink:#253338; --muted:#657275; --line:#dce2df; --blue:#216b79; --paper:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:14px; line-height:1.5; }
+main { max-width:1000px; margin:auto; padding:30px 28px 20px; }
+header { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+h1 { font-size:26px; margin:0 0 4px; font-weight:600; }
+header p, .intro p { margin:0; color:var(--muted); }
+a { color:var(--blue); font-weight:500; text-decoration:none; white-space:nowrap; }
+a:hover { text-decoration:underline; }
+.intro { display:flex; justify-content:space-between; gap:20px; align-items:center; padding:17px 0; }
+#dates { white-space:nowrap; color:var(--muted); font-size:12px; }
+.panel { border-bottom:1px solid var(--line); padding:12px 0 22px; margin-bottom:17px; }
+h2 { font-size:17px; font-weight:650; margin:0 0 6px; }
+.section-head { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.controls { display:flex; gap:11px; flex-wrap:wrap; }
+label { display:flex; flex-direction:column; gap:3px; font-size:11px; font-weight:550; color:var(--muted); }
+select { border:1px solid #c7cfcc; border-radius:4px; font:inherit; font-size:13px; color:var(--ink); background:white; padding:6px 22px 6px 8px; }
+select:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); margin:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.stat { padding:13px 16px; border-right:1px solid var(--line); }
+.stat:first-child { padding-left:0; }.stat:last-child { border-right:none; }
+.stat span { display:block; color:var(--muted); font-size:12px; }
+.stat strong { display:block; font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+.legend { display:flex; flex-wrap:wrap; gap:15px; font-size:12px; color:var(--muted); margin:4px 0; }
+.legend span {display:flex; align-items:center; gap:6px;}.legend i { width:18px; height:3px; border-radius:2px; display:inline-block; }.actual {background:#29363b;}.predicted{background:var(--blue);}.interval{background:#b6d9df;height:10px!important;}
+#chart { display:block; width:100%; height:auto; min-height:200px; }
+.note { color:var(--muted); font-size:12px; margin:6px 0 10px; }
+.overflow { overflow:auto; } table { border-collapse:collapse; width:100%; min-width:650px; font-variant-numeric:tabular-nums; }
+th,td { padding:11px 10px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child,td:first-child { text-align:left; padding-left:0; } th { color:var(--muted); font-size:12px; font-weight:550; } tbody tr:last-child td { border:0; }
+.best { color:var(--blue); font-weight:650; }.failure { display:grid; gap:12px; margin:15px 0; }
+.failure-row { display:grid; grid-template-columns:145px 1fr 1fr; gap:14px; align-items:center; }
+.bar { background:#edf0ee; height:23px; border-radius:3px; position:relative; display:flex; align-items:center; overflow:hidden; }
+.bar i { height:100%; position:absolute; background:#b8d4d9; border-radius:3px; } .bar.unusual i { background:#d8bca0; }
+.bar span { position:relative; padding-left:8px; color:#253338; font-size:12px; font-weight:600; }
+.bar-head { color:var(--muted); font-size:12px; }
+footer { font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; } footer p { margin:5px 0; }
+@media(max-width:700px) { main{padding:20px 12px;} header,.intro,.section-head{display:block;} header a{display:inline-block;margin-top:8px;} #dates{display:block;margin-top:6px;}.panel{padding:12px 0 18px;} h1{font-size:23px;}.controls{margin-top:13px;}.stat{padding:10px 8px}.stat strong{font-size:19px}.failure-row{grid-template-columns:90px 1fr 1fr;gap:8px;font-size:11px} }
+
+.scroll-hint {display:none;}
+@media(max-width:700px){ .scroll-hint{display:block;font-size:11px;color:var(--muted);margin:0 0 5px;} #chart{min-height:0;} }
+
+.sub-metric {display:block; font-size:11px; color:var(--muted); margin-top:3px;}
